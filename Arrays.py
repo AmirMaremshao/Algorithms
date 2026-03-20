@@ -398,3 +398,92 @@ class Deque:
             values.append(self.array[idx])
             idx = (idx + 1) % self.size
         return " - ".join(map(str, values))
+
+
+
+
+### VK course addition
+
+class StackIsEmpty(Exception):
+    """Исключение выбрасывается при попытке извлечь элемент из пустого стека."""
+    pass
+
+
+class Stack:
+    """Простая реализация стека."""
+
+    def __init__(self, items=None) -> None:
+        if items is None:
+            self._items = []
+        else:
+            self._items = list(items)
+
+    def push(self, value) -> None:
+        """Добавляет элемент на вершину стека."""
+        self._items.append(value)
+
+    def pop(self):
+        """
+        Удаляет и возвращает верхний элемент стека.
+
+        Raises:
+            StackIsEmpty: если стек пуст.
+        """
+        if not self._items:
+            raise StackIsEmpty("Стек пуст.")
+
+        return self._items.pop()
+
+    def clear(self) -> None:
+        """Полностью очищает стек."""
+        self._items.clear()
+
+    def __len__(self) -> int:
+        """Возвращает количество элементов в стеке."""
+        return len(self._items)
+
+    def __str__(self) -> str:
+        """Возвращает строку вида Stack(1, 2, 3)."""
+        items_as_string = ", ".join(str(item) for item in self._items)
+        return f"Stack({items_as_string})"
+
+    def __repr__(self) -> str:
+        """Возвращает строку для воссоздания объекта."""
+        return f"Stack({self._items!r})"
+
+    def __iter__(self):
+        """Возвращает итератор по элементам стека."""
+        return iter(self._items)
+
+    def __contains__(self, value) -> bool:
+        """Проверяет наличие элемента в стеке."""
+        return value in self._items
+
+    def __getitem__(self, index):
+        """
+        Возвращает элемент по индексу.
+
+        Поддерживает отрицательную индексацию и выбрасывает IndexError
+        стандартным образом.
+        """
+        return self._items[index]
+
+    def __enter__(self):
+        """Возвращает текущий объект стека при входе в контекст."""
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> bool:
+        """
+        Гарантированно очищает стек при выходе из контекста.
+
+        Исключения не подавляются.
+        """
+        self.clear()
+        return False
+
+    def __eq__(self, other) -> bool:
+        """Сравнивает два стека по содержимому."""
+        if not isinstance(other, Stack):
+            return NotImplemented
+
+        return self._items == other._items
